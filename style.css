@@ -1,0 +1,856 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#111;
+
+    color:white;
+
+    overflow:hidden;
+}
+
+
+/* =================================
+   ENCABEZADO
+================================= */
+
+.encabezado{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:78px;
+
+    z-index:1000;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 45px;
+
+    background:#e60012;
+
+    border-bottom:4px solid white;
+
+    box-shadow:
+        0 5px 25px rgba(0,0,0,0.5);
+
+}
+
+
+/* =================================
+   LOGO
+================================= */
+
+.logo-nintendo{
+
+    padding:8px 18px;
+
+    border:3px solid white;
+
+    border-radius:25px;
+
+    font-size:21px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    transition:0.3s;
+
+}
+
+
+.logo-nintendo:hover{
+
+    background:white;
+
+    color:#e60012;
+
+    transform:scale(1.06);
+
+}
+
+
+/* =================================
+   MENÚ
+================================= */
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:25px;
+
+}
+
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    padding:10px 4px;
+
+    transition:0.3s;
+
+}
+
+
+nav a:hover{
+
+    color:#111;
+
+    text-shadow:
+        0 0 5px white;
+
+}
+
+
+/* =================================
+   SECCIONES
+================================= */
+
+.pagina{
+
+    position:absolute;
+
+    top:78px;
+
+    left:0;
+
+    width:100%;
+
+    height:calc(100vh - 78px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:50px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+
+    overflow-y:auto;
+
+}
+
+
+.pagina:target{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+#inicio{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+
+/* =================================
+   INICIO
+================================= */
+
+.inicio{
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.9),
+            rgba(0,0,0,0.4),
+            rgba(120,0,0,0.55)
+        ),
+
+        url("https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.inicio-contenido{
+
+    max-width:900px;
+
+    text-align:left;
+
+    animation:entrada 1s ease;
+
+}
+
+
+.mini-titulo{
+
+    color:#ff3344;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    letter-spacing:6px;
+
+    margin-bottom:20px;
+
+}
+
+
+.inicio h1{
+
+    font-size:70px;
+
+    line-height:1.05;
+
+    margin-bottom:25px;
+
+}
+
+
+.inicio h1 span{
+
+    color:#e60012;
+
+    text-shadow:
+        0 0 15px rgba(230,0,18,0.8);
+
+}
+
+
+.descripcion{
+
+    max-width:650px;
+
+    font-size:21px;
+
+    line-height:1.6;
+
+    color:#dddddd;
+
+}
+
+
+/* =================================
+   CONTENIDO
+================================= */
+
+.contenido{
+
+    width:100%;
+
+    max-width:1100px;
+
+}
+
+
+.etiqueta{
+
+    color:#ff3344;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    margin-bottom:15px;
+
+}
+
+
+.contenido h2{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+}
+
+
+.texto{
+
+    color:#cccccc;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+}
+
+
+/* =================================
+   CONSOLAS
+================================= */
+
+.consolas{
+
+    background:
+
+        linear-gradient(
+            rgba(10,10,10,0.9),
+            rgba(20,0,0,0.9)
+        ),
+
+        url("https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.consolas-grid{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.consola-card{
+
+    width:360px;
+
+    background:#191919;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    text-align:left;
+
+    border:2px solid transparent;
+
+    transition:0.4s;
+
+}
+
+
+.consola-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#e60012;
+
+    box-shadow:
+        0 15px 40px rgba(230,0,18,0.35);
+
+}
+
+
+.consola-card img{
+
+    width:100%;
+
+    height:190px;
+
+    object-fit:cover;
+
+}
+
+
+.card-contenido{
+
+    padding:22px;
+
+}
+
+
+.card-contenido span{
+
+    color:#ff3344;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+}
+
+
+.card-contenido h3{
+
+    font-size:27px;
+
+    margin:10px 0;
+
+}
+
+
+.card-contenido p{
+
+    color:#cccccc;
+
+    line-height:1.5;
+
+}
+
+
+/* =================================
+   JUEGOS
+================================= */
+
+.juegos{
+
+    background:
+
+        linear-gradient(
+            rgba(0,0,0,0.85),
+            rgba(50,0,0,0.92)
+        ),
+
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.juegos-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+
+.juego-card{
+
+    background:#191919;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    text-align:left;
+
+    transition:0.4s;
+
+    border:1px solid #333;
+
+}
+
+
+.juego-card:hover{
+
+    transform:scale(1.04);
+
+    border-color:#e60012;
+
+    box-shadow:
+        0 0 30px rgba(230,0,18,0.35);
+
+}
+
+
+.juego-card img{
+
+    width:100%;
+
+    height:165px;
+
+    object-fit:cover;
+
+}
+
+
+.juego-card div{
+
+    padding:20px;
+
+}
+
+
+.juego-card h3{
+
+    color:#ff3344;
+
+    font-size:23px;
+
+    margin-bottom:9px;
+
+}
+
+
+.juego-card p{
+
+    color:#cccccc;
+
+    line-height:1.5;
+
+}
+
+
+/* =================================
+   ONLINE
+================================= */
+
+.online{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(100,0,10,0.95),
+            rgba(230,0,18,0.75)
+        ),
+
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.online-contenido{
+
+    max-width:850px;
+
+}
+
+
+.icono-online{
+
+    width:90px;
+
+    height:90px;
+
+    margin:0 auto 25px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#e60012;
+
+    font-size:45px;
+
+    font-weight:bold;
+
+    box-shadow:
+        0 0 30px rgba(255,255,255,0.5);
+
+}
+
+
+.online h2{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+
+.online-contenido > p:not(.etiqueta){
+
+    font-size:20px;
+
+    color:#eeeeee;
+
+    line-height:1.6;
+
+}
+
+
+.online-beneficios{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:70px;
+
+    margin-top:40px;
+
+}
+
+
+.online-beneficios div{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+
+.online-beneficios strong{
+
+    font-size:30px;
+
+    color:white;
+
+}
+
+
+.online-beneficios span{
+
+    font-size:14px;
+
+}
+
+
+/* =================================
+   CONTACTO
+================================= */
+
+.contacto{
+
+    background:
+
+        linear-gradient(
+            rgba(0,0,0,0.9),
+            rgba(70,0,0,0.85)
+        ),
+
+        url("https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+.contacto-contenido{
+
+    max-width:700px;
+
+}
+
+
+.contacto-contenido h2{
+
+    font-size:65px;
+
+    margin-bottom:20px;
+
+}
+
+
+.contacto-contenido > p:not(.etiqueta){
+
+    font-size:20px;
+
+    color:#dddddd;
+
+    line-height:1.6;
+
+}
+
+
+.contacto-card{
+
+    margin-top:30px;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+.contacto-card h3{
+
+    margin-bottom:12px;
+
+    font-size:24px;
+
+}
+
+
+.contacto-card p{
+
+    color:#cccccc;
+
+    line-height:1.5;
+
+}
+
+
+/* =================================
+   ANIMACIÓN
+================================= */
+
+@keyframes entrada{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:950px){
+
+    .encabezado{
+
+        padding:0 20px;
+
+    }
+
+
+    nav ul{
+
+        gap:12px;
+
+    }
+
+
+    nav a{
+
+        font-size:13px;
+
+    }
+
+
+    .inicio h1{
+
+        font-size:50px;
+
+    }
+
+
+    .juegos-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+@media(max-width:650px){
+
+    .encabezado{
+
+        height:auto;
+
+        min-height:100px;
+
+        flex-direction:column;
+
+        gap:12px;
+
+        padding:15px;
+
+    }
+
+
+    nav ul{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+
+    .pagina{
+
+        top:120px;
+
+        height:calc(100vh - 120px);
+
+        padding:25px;
+
+    }
+
+
+    .inicio h1{
+
+        font-size:42px;
+
+    }
+
+}
